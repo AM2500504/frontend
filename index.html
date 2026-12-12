@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodle LMS - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+
+  <!-- login card -->
+  <main class="login-card fade-in">
+    <h1>Noodle LMS</h1>
+    <p class="subtitle">Log in to see your courses</p>
+
+    <form id="loginForm" novalidate>
+      <div class="input-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+        <span class="error" id="emailErr"></span>
+      </div>
+
+      <div class="input-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Your password" required>
+        <span class="error" id="passwordErr"></span>
+      </div>
+
+      <button type="submit" class="btn btn-full" id="loginBtn">Log In</button>
+      <p class="error center" id="loginErr"></p>
+    </form>
+
+    <p class="center">New student? <a href="register.html">Create an account</a></p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

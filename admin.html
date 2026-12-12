@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodle LMS - Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- top navigation bar -->
+  <nav id="navbar">
+    <a href="#" class="brand" id="brandLink">Noodle LMS</a>
+    <button type="button" class="nav-toggle" id="navToggle">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-user" id="userName"></span>
+      <button type="button" class="btn btn-small btn-light" id="logoutBtn">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+    <h1>Admin Panel</h1>
+
+    <!-- tabs -->
+    <div class="tabs">
+      <button type="button" class="tab active" data-panel="coursesPanel">Courses</button>
+      <button type="button" class="tab" data-panel="usersPanel">Users</button>
+    </div>
+
+    <!-- courses tab -->
+    <section class="tab-panel active" id="coursesPanel">
+
+      <div class="panel">
+        <h2>Create Course</h2>
+        <form id="courseForm" class="form-grid" novalidate>
+          <div class="input-group">
+            <label for="courseCode">Code</label>
+            <input type="text" id="courseCode" placeholder="CS101" required>
+          </div>
+          <div class="input-group">
+            <label for="courseTitle">Title</label>
+            <input type="text" id="courseTitle" required>
+          </div>
+          <div class="input-group">
+            <label for="courseLevel">Level</label>
+            <select id="courseLevel">
+              <option value="1">Level 1</option>
+              <option value="2">Level 2</option>
+              <option value="3">Level 3</option>
+              <option value="4">Level 4</option>
+              <option value="5">Level 5</option>
+              <option value="6">Level 6</option>
+            </select>
+          </div>
+          <div class="input-group full">
+            <label for="courseDescription">Description</label>
+            <textarea id="courseDescription" rows="3"></textarea>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn">Create Course</button>
+            <span class="error" id="courseErr"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>All Courses</h2>
+        <div class="spinner" id="courseSpinner"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Title</th>
+                <th>Level</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="courseTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- users tab -->
+    <section class="tab-panel" id="usersPanel">
+
+      <div class="panel">
+        <h2>Create User</h2>
+        <form id="userForm" class="form-grid" novalidate>
+          <div class="input-group">
+            <label for="userNameInput">Full name</label>
+            <input type="text" id="userNameInput" required>
+          </div>
+          <div class="input-group">
+            <label for="userEmail">Email</label>
+            <input type="email" id="userEmail" required>
+          </div>
+          <div class="input-group">
+            <label for="userPassword">Password</label>
+            <input type="password" id="userPassword" required>
+            <span class="muted small">8 or more characters with upper and lower case, a number and a symbol</span>
+          </div>
+          <div class="input-group">
+            <label for="userRole">Role</label>
+            <select id="userRole">
+              <option value="student">Student</option>
+              <option value="doctor">Doctor</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="input-group" id="levelGroup">
+            <label for="userLevel">Level</label>
+            <select id="userLevel">
+              <option value="1">Level 1</option>
+              <option value="2">Level 2</option>
+              <option value="3">Level 3</option>
+              <option value="4">Level 4</option>
+              <option value="5">Level 5</option>
+              <option value="6">Level 6</option>
+            </select>
+          </div>
+          <div class="input-group" id="schoolGroup">
+            <label for="userSchool">School</label>
+            <input type="text" id="userSchool">
+          </div>
+          <div class="full">
+            <button type="submit" class="btn">Create User</button>
+            <span class="error" id="userErr"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Users</h2>
+          <select id="roleFilter">
+            <option value="">All users</option>
+            <option value="student">Students</option>
+            <option value="doctor">Doctors</option>
+            <option value="admin">Admins</option>
+          </select>
+        </div>
+        <div class="spinner" id="userSpinner"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- popup for assigning doctors to a course -->
+  <div class="modal" id="doctorModal">
+    <div class="modal-box">
+      <h2 id="modalTitle">Doctors</h2>
+
+      <h3>Assigned doctors</h3>
+      <ul class="list bordered" id="assignedList"></ul>
+
+      <h3>Assign a doctor</h3>
+      <div class="inline-form">
+        <select id="doctorSelect"></select>
+        <button type="button" class="btn" id="assignBtn">Assign</button>
+      </div>
+      <p class="error" id="modalErr"></p>
+
+      <button type="button" class="btn btn-light btn-outline" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodle LMS - Course</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- top navigation bar -->
+  <nav id="navbar">
+    <a href="#" class="brand" id="brandLink">Noodle LMS</a>
+    <button type="button" class="nav-toggle" id="navToggle">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-user" id="userName"></span>
+      <button type="button" class="btn btn-small btn-light" id="logoutBtn">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a href="#" class="back-link" id="backLink">&larr; Back</a>
+    <h1 id="courseTitle">Loading...</h1>
+    <p class="muted" id="courseInfo"></p>
+
+    <div class="spinner" id="spinner"></div>
+    <p class="error center" id="courseErr"></p>
+
+    <div class="player" id="player">
+
+      <!-- sidebar with materials and announcements -->
+      <aside class="sidebar">
+
+        <!-- student progress -->
+        <div class="hidden" id="studentProgress">
+          <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="muted small" id="progressText"></p>
+        </div>
+
+        <!-- doctor tools -->
+        <div class="hidden" id="doctorTools">
+          <button type="button" class="btn btn-full btn-small" id="uploadToolBtn">+ Upload Material</button>
+          <button type="button" class="btn btn-full btn-small" id="postToolBtn">+ Post Announcement</button>
+        </div>
+
+        <div class="accordion-item open">
+          <button type="button" class="accordion-header">Materials</button>
+          <ul class="list" id="materialList"></ul>
+        </div>
+
+        <div class="accordion-item open">
+          <button type="button" class="accordion-header">Announcements</button>
+          <ul class="list" id="announcementList"></ul>
+        </div>
+      </aside>
+
+      <!-- main content area -->
+      <section class="content fade-in" id="content"></section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/course.js"></script>
+</body>
+</html>

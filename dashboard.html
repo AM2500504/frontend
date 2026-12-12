@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodle LMS - My Learning</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- top navigation bar -->
+  <nav id="navbar">
+    <a href="#" class="brand" id="brandLink">Noodle LMS</a>
+    <button type="button" class="nav-toggle" id="navToggle">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-user" id="userName"></span>
+      <button type="button" class="btn btn-small btn-light" id="logoutBtn">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+    <h1>My Learning</h1>
+
+    <!-- tabs -->
+    <div class="tabs">
+      <button type="button" class="tab active" data-panel="myPanel">My Courses</button>
+      <button type="button" class="tab" data-panel="browsePanel">Browse Courses</button>
+    </div>
+
+    <p class="error center" id="dashboardErr"></p>
+
+    <!-- my courses tab -->
+    <section class="tab-panel active" id="myPanel">
+      <input type="text" id="searchInput" class="search" placeholder="Search my courses...">
+      <div class="spinner" id="spinner"></div>
+      <section class="course-grid" id="courseGrid"></section>
+    </section>
+
+    <!-- browse courses tab -->
+    <section class="tab-panel" id="browsePanel">
+      <select id="levelFilter" class="search">
+        <option value="">All levels</option>
+        <option value="1">Level 1</option>
+        <option value="2">Level 2</option>
+        <option value="3">Level 3</option>
+        <option value="4">Level 4</option>
+        <option value="5">Level 5</option>
+        <option value="6">Level 6</option>
+      </select>
+      <div class="spinner" id="browseSpinner"></div>
+      <section class="course-grid" id="browseGrid"></section>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

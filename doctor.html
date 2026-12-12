@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noodle LMS - Teaching</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- top navigation bar -->
+  <nav id="navbar">
+    <a href="#" class="brand" id="brandLink">Noodle LMS</a>
+    <button type="button" class="nav-toggle" id="navToggle">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-user" id="userName"></span>
+      <button type="button" class="btn btn-small btn-light" id="logoutBtn">Log Out</button>
+    </div>
+  </nav>
+
+  <main class="container fade-in">
+    <h1>Teaching</h1>
+
+    <!-- tabs -->
+    <div class="tabs">
+      <button type="button" class="tab active" data-panel="coursesPanel">My Courses</button>
+      <button type="button" class="tab" data-panel="requestsPanel">
+        Enrolment Requests <span class="count" id="pendingCount"></span>
+      </button>
+    </div>
+
+    <!-- assigned courses tab -->
+    <section class="tab-panel active" id="coursesPanel">
+      <div class="spinner" id="courseSpinner"></div>
+      <section class="course-grid" id="courseGrid"></section>
+    </section>
+
+    <!-- enrolment requests tab -->
+    <section class="tab-panel" id="requestsPanel">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Requests</h2>
+          <select id="statusFilter">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="spinner" id="requestSpinner"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Level</th>
+                <th>Course</th>
+                <th>Requested</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requestTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/doctor.js"></script>
+</body>
+</html>
